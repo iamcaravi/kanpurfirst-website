@@ -145,7 +145,7 @@ button{font-family:inherit;cursor:pointer}
 .article-body p{font-size:17px;line-height:1.85;margin-bottom:14px}
 .article-lead{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .read-more{margin-top:6px;display:flex;flex-direction:column}
-.read-more summary{display:inline-block;background:var(--red);color:#fff;font-weight:800;padding:10px 20px;border-radius:24px;cursor:pointer;list-style:none;order:2;align-self:flex-start}
+.read-more summary{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:13.5px;padding:6px 14px;border-radius:24px;cursor:pointer;list-style:none;order:2;align-self:flex-start}
 .read-more summary::-webkit-details-marker{display:none}
 .read-more summary:hover{background:var(--red-dark)}
 .read-more .article-full{order:1}
@@ -160,8 +160,8 @@ button{font-family:inherit;cursor:pointer}
 .video-wrap .play-badge{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
 .video-wrap .play-badge span{width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;padding-left:5px;border:2px solid rgba(255,255,255,.85)}
 .video-tag{position:absolute;top:10px;right:10px;background:var(--red);color:#fff;font-size:11px;font-weight:800;padding:3px 9px;border-radius:14px;letter-spacing:.4px;z-index:2}
-.follow-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.follow-btn{display:inline-block;color:#fff;font-weight:800;font-size:14.5px;padding:10px 18px;border-radius:24px}
+.follow-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px}.follow-item{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.follow-count{font-size:12px;color:var(--grey);font-weight:600}.ph-img{width:100%;height:100%;object-fit:cover}.hero .ph-img{height:440px}.article-wrap .ph-img{height:560px}
+.follow-btn{display:inline-block;color:#fff;font-weight:800;font-size:13px;padding:6px 12px;border-radius:24px}
 .follow-btn.ig{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
 .follow-btn.fb{background:#1877f2}
 .follow-btn:hover{opacity:.9}
@@ -469,7 +469,7 @@ function mediaHTML(story, cls){
   return placeholderHTML(story.category, cls);
 }
 function placeholderHTML(cat, cls){
-  return '<div class="ph ph-' + slugOf(cat) + ' ' + cls + '"><span>' + esc(cat) + '</span></div>';
+  return '<img class="ph-img ' + cls + '" src="assets/cover.jpg" alt="Kanpur First" loading="lazy">';
 }
 /* Hero + article images use a blurred-fill pattern: the same poster blurred
    (cover) behind, the poster itself fully visible (contain) on top — so no
@@ -700,8 +700,8 @@ function renderArticle(id){
     viewCountSpan(s.id) + '<span>Kanpur First</span></div>' +
     '<div class="article-body">' + articleBody + '</div>' +
     '<div class="follow-row">' +
-    '<a class="follow-btn ig" href="https://www.instagram.com/kanpurfirst.in/" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff" stroke="none"/></svg>Instagram पर Follow करें</a>' +
-    '<a class="follow-btn fb" href="https://www.facebook.com/profile.php?id=61594383896937" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook पर Follow करें</a>' +
+    '<span class="follow-item"><a class="follow-btn ig" href="https://www.instagram.com/kanpurfirst.in/" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff" stroke="none"/></svg>Instagram पर Follow करें</a><span class="follow-count">50,291 followers</span></span>' +
+    '<span class="follow-item"><a class="follow-btn fb" href="https://www.facebook.com/profile.php?id=61594383896937" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook पर Follow करें</a><span class="follow-count">21K followers</span></span>' +
     '</div>' +
     '<div><button class="back-btn" onclick="location.hash=\'#/\'">← होम पर वापस</button>' +
     '</div>' +
