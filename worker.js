@@ -188,22 +188,38 @@ function todayIST() {
   );
 }
 
-async function fetchStories() {
+async function fetchNewsData() {
   const res = await fetch(NEWS_JSON_URL, {
     cf: { cacheTtl: 300, cacheEverything: true },
   });
   if (!res.ok) throw new Error("news fetch " + res.status);
   const data = await res.json();
-  return Array.isArray(data.stories) ? data.stories : [];
+  return {
+    stories: Array.isArray(data.stories) ? data.stories : [],
+    igFollowers: Number(data.igFollowers) || 53616,
+    fbFollowers: Number(data.fbFollowers) || 28599,
+  };
+}
+
+async function fetchStories() {
+  return (await fetchNewsData()).stories;
+}
+
+function fmtFollowers(n) {
+  return Number(n || 0).toLocaleString("en-IN");
 }
 
 /* Edge-cached news feed for the homepage: same-origin and fast, unlike a
    cache-busted raw.githubusercontent fetch on every page load. */
 async function newsApi() {
   try {
-    const stories = await fetchStories();
+    const newsData = await fetchNewsData();
     return Response.json(
-      { stories },
+      {
+        stories: newsData.stories,
+        igFollowers: newsData.igFollowers,
+        fbFollowers: newsData.fbFollowers,
+      },
       { headers: { "Cache-Control": "public, max-age=60" } }
     );
   } catch (e) {
@@ -357,8 +373,13 @@ function cardHTML(s) {
 
 async function articlePage(slug, env) {
   let stories;
+  let igFollowers = 53616;
+  let fbFollowers = 28599;
   try {
-    stories = await fetchStories();
+    const newsData = await fetchNewsData();
+    stories = newsData.stories;
+    igFollowers = newsData.igFollowers;
+    fbFollowers = newsData.fbFollowers;
   } catch (e) {
     return new Response("खबरें लोड नहीं हो पाईं। कृपया थोड़ी देर बाद फिर कोशिश करें।", {
       status: 503,
@@ -474,8 +495,8 @@ async function articlePage(slug, env) {
     "<span>Kanpur First</span></div>" +
     '<div class="article-body">' + articleBody + "</div>" +
     '<div class="follow-row">' +
-    '<span class="follow-item"><a class="follow-btn ig" href="https://www.instagram.com/kanpurfirst.in/" target="_blank" rel="noopener">' + ICO_IG_WHITE + "Instagram पर Follow करें</a><span class=\"follow-count\">50,291 followers</span></span>" +
-    '<span class="follow-item"><a class="follow-btn fb" href="https://www.facebook.com/profile.php?id=61594383896937" target="_blank" rel="noopener">' + ICO_FB_WHITE + "Facebook पर Follow करें</a><span class=\"follow-count\">21K followers</span></span>" +
+    '<span class="follow-item"><a class="follow-btn ig" href="https://www.instagram.com/kanpurfirst.in/" target="_blank" rel="noopener">' + ICO_IG_WHITE + "Follow</a><span class=\"follow-count\">" + fmtFollowers(igFollowers) + " followers</span></span>" +
+    '<span class="follow-item"><a class="follow-btn fb" href="https://www.facebook.com/profile.php?id=61594383896937" target="_blank" rel="noopener">' + ICO_FB_WHITE + "Follow</a><span class=\"follow-count\">" + fmtFollowers(fbFollowers) + " followers</span></span>" +
     "</div>" +
     '<div><a class="back-btn" href="/">← होम पर वापस</a></div>' +
     (related.length
