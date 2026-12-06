@@ -399,6 +399,8 @@ const HINDI_DAYS = ["रविवार","सोमवार","मंगलव�
 let allStories = [];
 let viewCounts = {}; /* real per-story view counts from /api/views (Cloudflare KV) */
 let igCounts = {}; /* Instagram counts per story id from news.json: {views, likes} */
+let followerCounts = { ig: 53616, fb: 28599 }; /* refreshed from news.json each load */
+function fmtFollowers(n){ return Number(n || 0).toLocaleString("en-IN"); }
 
 /* ---------- helpers ---------- */
 function esc(s){
@@ -530,6 +532,8 @@ function cardHTML(s){
    re-render. No cache-buster and no KV count fetch block rendering. */
 function applyNews(data){
   allStories = data.stories;
+  if(Number(data.igFollowers)) followerCounts.ig = Number(data.igFollowers);
+  if(Number(data.fbFollowers)) followerCounts.fb = Number(data.fbFollowers);
   igCounts = {};
   allStories.forEach(function(s){
     igCounts[s.id] = { views: Number(s.views) || 0, likes: Number(s.likes) || 0 };
@@ -700,8 +704,8 @@ function renderArticle(id){
     viewCountSpan(s.id) + '<span>Kanpur First</span></div>' +
     '<div class="article-body">' + articleBody + '</div>' +
     '<div class="follow-row">' +
-    '<span class="follow-item"><a class="follow-btn ig" href="https://www.instagram.com/kanpurfirst.in/" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff" stroke="none"/></svg>Instagram पर Follow करें</a><span class="follow-count">50,291 followers</span></span>' +
-    '<span class="follow-item"><a class="follow-btn fb" href="https://www.facebook.com/profile.php?id=61594383896937" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Facebook पर Follow करें</a><span class="follow-count">21K followers</span></span>' +
+    '<span class="follow-item"><a class="follow-btn ig" href="https://www.instagram.com/kanpurfirst.in/" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.4" fill="#fff" stroke="none"/></svg>Follow</a><span class="follow-count">' + fmtFollowers(followerCounts.ig) + ' followers</span></span>' +
+    '<span class="follow-item"><a class="follow-btn fb" href="https://www.facebook.com/profile.php?id=61594383896937" target="_blank" rel="noopener"><svg class="soc-ico" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>Follow</a><span class="follow-count">' + fmtFollowers(followerCounts.fb) + ' followers</span></span>' +
     '</div>' +
     '<div><button class="back-btn" onclick="location.hash=\'#/\'">← होम पर वापस</button>' +
     '</div>' +
